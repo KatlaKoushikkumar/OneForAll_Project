@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <h2>Campus Events</h2>
+
+        {% if request.user.role == 'FACULTY' %}
+
+            <a href="/events/create/"
+               class="btn btn-primary">
+
+                Create Event
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="row">
+
+        {% for event in events %}
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow h-100">
+
+                    {% if event.image %}
+
+                        <img src="{{ event.image.url }}"
+                             class="card-img-top"
+                             height="220">
+
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <h4>
+
+                            {{ event.title }}
+
+                        </h4>
+
+                        <p>
+
+                            {{ event.description }}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Date:</strong>
+                            {{ event.event_date }}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Location:</strong>
+                            {{ event.location }}
+
+                        </p>
+
+                        <small>
+
+                            Created by:
+                            {{ event.created_by }}
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="alert alert-info">
+
+                No events available.
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <h2>Announcements</h2>
+
+        {% if request.user.role == 'FACULTY' %}
+
+            <a href="/announcements/create/"
+               class="btn btn-primary">
+
+                Create Announcement
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    {% for announcement in announcements %}
+
+        <div class="card shadow mb-4">
+
+            <div class="card-body">
+
+                <h4>
+                    {{ announcement.title }}
+                </h4>
+
+                <p>
+                    {{ announcement.description }}
+                </p>
+
+                <small>
+
+                    Posted by:
+                    {{ announcement.created_by }}
+
+                </small>
+
+                <br>
+
+                <small>
+
+                    {{ announcement.created_at }}
+
+                </small>
+
+                {% if announcement.file %}
+
+                    <div class="mt-3">
+
+                        <a href="{{ announcement.file.url }}"
+                           class="btn btn-success">
+
+                            Download File
+
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="alert alert-info">
+
+            No announcements available.
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
